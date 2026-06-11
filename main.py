@@ -18,7 +18,7 @@ try:
         
         # Check the status:
         if status != 200:
-            return f"SKIP — status {status}"
+            return f"SKIP - status {status}"
         
         # Check the body:
         errors = []
@@ -53,16 +53,29 @@ try:
 
         return errors
 
+    status_pass = 0
+    status_fail = 0
+    status_skip = 0
+
     for count, response in enumerate(responses, start=1):
         errors_list = validate_response(response)
 
         if isinstance(errors_list, str):
             print(f"[Response {count}] {errors_list}")
+            status_skip += 1
         elif len(errors_list) == 0:
             print(f"[Response {count}] PASS")
+            status_pass += 1
         else:
             print(f"[Response {count}] FAIL - {errors_list}")
-      
+            status_fail += 1
+
+    print("")
+    print("")
+    print("=== VALIDATION SUMMARY ===")
+    print(f"PASS: {status_pass}")
+    print(f"FAIL: {status_fail}")
+    print(f"SKIP: {status_skip}")      
     
 except FileNotFoundError:
     print("Can't opent the file or file not found")
