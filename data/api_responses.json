@@ -1,0 +1,9 @@
+[
+    {"status": 200, "body": {"user_id": 101, "name": "Alice", "email": "alice@example.com", "role": "admin"}},
+    {"status": 200, "body": {"user_id": 102, "name": "", "email": "bob@example.com", "role": "viewer"}},
+    {"status": 200, "body": {"user_id": 103, "email": "carol@example.com", "role": "editor"}},
+    {"status": 404, "body": {"error": "User not found"}},
+    {"status": 200, "body": {"user_id": 105, "name": "Eve", "email": "not-an-email", "role": "viewer"}},
+    {"status": 500, "body": {"error": "Internal Server Error"}},
+    {"status": 200, "body": {"user_id": 106, "name": "Frank", "email": "frank@corp.io", "role": "superadmin"}}
+]
