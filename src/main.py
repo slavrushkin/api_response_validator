@@ -1,8 +1,6 @@
 import json
 from pathlib import Path
 
-
-
 BASE_DIR = Path(__file__).resolve().parent # finds the absolute path to the src folder /home/user/api_response_validator/src
 FILE_PATH = BASE_DIR.parent / "data" / "api_responses.json" # Builds the path to the data file itself, using the /src folder as a starting point (BASE_DIR).
 # /home/user/api_response_validator/data/api_responses.json
@@ -17,6 +15,7 @@ except FileNotFoundError:
 allowed_roles = ["admin", "editor", "viewer"]
 required_fields = ["user_id", "name", "email", "role"]
 count = 0
+
 
 def validate_response(response):
     status = response.get("status")
@@ -62,6 +61,7 @@ def validate_response(response):
         #print(errors)
 
     return errors
+
 
 if __name__ == "__main__":
 
